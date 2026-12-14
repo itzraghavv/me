@@ -3,16 +3,14 @@ export type ExperienceType = {
   company: string;
   period: string;
   description: string;
-  tech: string[];
 };
 
 export const Experience: ExperienceType[] = [
   {
-    role: "Full Stack Developer",
+    role: "Full stack developer",
     company: "Freelance",
-    period: "Feb 2026 - Present",
+    period: "Feb 2026 to now",
     description:
-      "Built and shipped full-stack web applications for clients, focusing on clean UI, reliable backend APIs, and maintainable architecture.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
-  }
+      "Building and shipping full-stack web apps for clients with Next.js, TypeScript, Node.js and PostgreSQL.",
+  },
 ];
