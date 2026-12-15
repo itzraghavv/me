@@ -7,16 +7,18 @@ import { Contact, Footer } from "@/components/site/contact";
 
 export default function Home() {
   return (
-    <div className="mx-auto min-h-screen max-w-[920px] px-5 sm:px-8">
+    <>
       <Navbar />
-      <main>
-        <Hero />
-        <GithubActivity />
-        <SelectedWork />
-        <ExperienceSection />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+      <div className="mx-auto max-w-[920px] px-5 sm:px-8">
+        <main>
+          <Hero />
+          <GithubActivity />
+          <SelectedWork />
+          <ExperienceSection />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </>
   );
 }

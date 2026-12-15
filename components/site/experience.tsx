@@ -14,6 +14,8 @@ export function ExperienceSection() {
           >
             <p className="text-xs text-muted-foreground md:pt-0.5">
               {item.period}
+              <span className="md:hidden"> · </span>
+              <span className="md:mt-1 md:block">{item.location}</span>
             </p>
             <div>
               <h3 className="text-sm font-semibold">
@@ -21,6 +23,14 @@ export function ExperienceSection() {
               </h3>
               <p className="mt-1 text-[13px] leading-relaxed text-foreground/75">
                 {item.description}
+              </p>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-relaxed text-foreground/75 marker:text-muted-foreground">
+                {item.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+              <p className="mt-2.5 text-xs text-muted-foreground">
+                {item.tech.join(", ")}
               </p>
             </div>
           </li>

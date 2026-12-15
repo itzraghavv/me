@@ -97,10 +97,16 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6.5rem;
   }
   body {
     @apply bg-background text-foreground font-sans;
-    transition: background-color 200ms ease, color 200ms ease;
   }
+}
+
+/* Theme switch: theme-switch.tsx animates the reveal, so turn off the default crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

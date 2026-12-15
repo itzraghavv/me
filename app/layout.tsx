@@ -15,7 +15,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Raghav Tandulkar - Full Stack Developer",
+  title: "raghavv",
   description:
     "Full stack developer. I build web apps from the interface down to the database, mostly with Next.js, TypeScript and Go.",
 };

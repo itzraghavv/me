@@ -1,22 +1,9 @@
 import { SITE } from "@/lib/data/site";
 import { getGithubContributions } from "@/lib/data/github";
-import { cn } from "@/lib/utils";
-
-const LEVEL_CLASS = [
-  "bg-level-0",
-  "bg-level-1",
-  "bg-level-2",
-  "bg-level-3",
-  "bg-level-4",
-] as const;
-
-// How many of the most recent weeks to show per breakpoint.
-const MOBILE_WEEKS = 18;
-const TABLET_WEEKS = 32;
+import { ContributionGrid } from "./contribution-grid";
 
 export async function GithubActivity() {
   const data = await getGithubContributions(SITE.githubUser);
-  const weeks = data?.weeks ?? [];
 
   return (
     <section className="border-t-[1.5px] border-rule pt-3 pb-14 md:pb-20">
@@ -41,36 +28,7 @@ export async function GithubActivity() {
         </a>
       </div>
 
-      {weeks.length > 0 ? (
-        <div className="mt-3 flex gap-[3px]" role="img" aria-label={`${data?.total} GitHub contributions in the last year`}>
-          {weeks.map((week, i) => {
-            const fromEnd = weeks.length - i;
-            return (
-              <div
-                key={week[0]?.date ?? i}
-                className={cn(
-                  "flex min-w-0 flex-1 flex-col gap-[3px]",
-                  fromEnd > MOBILE_WEEKS && "hidden sm:flex",
-                  fromEnd > TABLET_WEEKS && "sm:hidden md:flex"
-                )}
-              >
-                {week.map((day) => (
-                  <span
-                    key={day.date}
-                    title={`${day.count} contributions on ${day.date}`}
-                    className={cn(
-                      "aspect-square w-full rounded-[2px]",
-                      LEVEL_CLASS[day.level]
-                    )}
-                  />
-                ))}
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="mt-3 h-24 rounded-md bg-level-0" />
-      )}
+      {data && <ContributionGrid total={data.total} weeks={data.weeks} />}
     </section>
   );
 }
